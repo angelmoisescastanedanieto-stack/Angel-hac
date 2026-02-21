@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Angel Hack - FF Tool</title>
+    <meta name="theme-color" content="#0a0a0a">
+    <style>
+        :root {
+            --azul: #007bff;
+            --verde: #00ff88;
+            --oscuro: #0a0a0a;
+            --gris: #1a1a1a;
+            --glow: 0 0 10px rgba(0, 255, 136, 0.4);
+        }
+
+        body {
+            background-color: var(--oscuro);
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 420px;
+            padding: 20px;
+        }
+
+        .card {
+            background: var(--gris);
+            border: 2px solid var(--verde);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: var(--glow);
+            text-align: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        h1 { color: var(--verde); font-size: 2rem; margin-top: 0; }
+        h2 { color: var(--azul); margin: 15px 0; }
+        p { color: #aaa; font-size: 0.9rem; }
+
+        input[type="text"] {
+            width: 90%;
+            padding: 12px;
+            background: #000;
+            border: 1px solid var(--azul);
+            border-radius: 10px;
+            color: white;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        button {
+            background: linear-gradient(90deg, var(--azul), var(--verde));
+            border: none;
+            padding: 15px;
+            color: #000;
+            font-weight: 800;
+            border-radius: 12px;
+            width: 100%;
+            margin: 10px 0;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: 0.2s;
+        }
+
+        button:active { transform: scale(0.95); opacity: 0.8; }
+
+        .hidden { display: none; }
+
+        /* Estilo Switches */
+        .option-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            background: rgba(255,255,255,0.05);
+            margin-bottom: 8px;
+            border-radius: 10px;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 45px;
+            height: 22px;
+        }
+
+        .switch input { opacity: 0; width: 0; height: 0; }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #444;
+            transition: .3s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px; width: 16px;
+            left: 3px; bottom: 3px;
+            background-color: white;
+            transition: .3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider { background-color: var(--verde); box-shadow: 0 0 10px var(--verde); }
+        input:checked + .slider:before { transform: translateX(23px); }
+
+        .sensi-box {
+            background: #000;
+            padding: 10px;
+            border-radius: 10px;
+            margin-top: 15px;
+            border-left: 4px solid var(--azul);
+            text-align: left;
+            font-size: 0.85rem;
+        }
+
+        .sensi-box b { color: var(--verde); }
+
+        .footer-tag {
+            margin-top: 25px;
+            font-weight: bold;
+            color: var(--azul);
+            text-shadow: 0 0 5px var(--azul);
+            letter-spacing: 3px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <div id="p1" class="card">
+            <h1>BIENVENIDO</h1>
+            <h3>PONER NOMBRE</h3>
+            <input type="text" id="nombreInput" placeholder="Tu apodo aquí...">
+            <button onclick="irMenu()">ENTRAR</button>
+            <div class="footer-tag">CREADOR: ÁNGEL HACK</div>
+        </div>
+
+        <div id="p2" class="card hidden">
+            <h2 id="saludoTxt"></h2>
+            <p>SELECCIONA TU MODO</p>
+            <button onclick="irModo('free')">FREESTYLE</button>
+            <button onclick="irModo('insta')">INSTA PLAYER</button>
+            <button style="background: #333; color: white;" onclick="volver(1)">CERRAR SESIÓN</button>
+        </div>
+
+        <div id="p3" class="card hidden">
+            <h2>FREESTYLE MODE</h2>
+            <div class="option-row"><span>HEADTRICK</span><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+            <div class="option-row"><span>AIM BOT</span><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+            <div class="option-row"><span>FPS 120</span><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+            <div class="option-row"><span>LIMPIAR CACHÉ</span><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+            <div class="option-row"><span>RENDIMIENTO</span><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+            
+            <h3>SENSI BRASIL 🇧🇷</h3>
+            <div class="sensi-box"><b>NOBRU:</b> Gen 98 | Punto 100 | X2 95 | X4 92</div>
+            <div class="sensi-box"><b>BOCA DE 0:</b> Gen 95 | Punto 92 | X2 100 | X4 88</div>
+            <div class="sensi-box"><b>THURZIN:</b> Gen 100 | Punto 94 | X2 98 | X4 100</div>
+            
+            <button onclick="volver(2)">VOLVER</button>
+        </div>
+
+        <div id="p4" class="card hidden">
+            <h2>INSTA PLAYER MODE</h2>
+            <div class="option-row"><span>DNS SPEEDY</span><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+            <div class="option-row"><span>MOV. TELA</span><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+            <div class="option-row"><span>VELOCITY</span><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+            
+            <h3>SENSI BRASIL 🇧🇷</h3>
+            <div class="sensi-box"><b>BLACKN444:</b> Gen 100 | Punto 100 | X2 100 | X4 90</div>
+            <div class="sensi-box"><b>WHITEFF:</b> Gen 92 | Punto 88 | X2 95 | X4 100</div>
+            <div class="sensi-box"><b>TWO9:</b> Gen 97 | Punto 90 | X2 95 | X4 100</div>
+            
+            <button onclick="volver(2)">VOLVER</button>
+        </div>
+
+    </div>
+
+    <script>
+        function irMenu() {
+            let nom = document.getElementById('nombreInput').value;
+            if(nom.length < 2) return alert("Pon un nombre válido");
+            document.getElementById('saludoTxt').innerText = "HOLA " + nom.toUpperCase();
+            showPage('p2');
+        }
+
+        function irModo(modo) {
+            if(modo === 'free') showPage('p3');
+            else showPage('p4');
+        }
+
+        function volver(num) {
+            showPage('p' + num);
+        }
+
+        function showPage(id) {
+            document.querySelectorAll('.card').forEach(p => p.classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
